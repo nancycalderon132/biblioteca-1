@@ -1,0 +1,93 @@
+.accordion {
+    border-radius: var(--border-radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    background-color: var(--color-white);
+}
+
+.accordion__item {
+    border-bottom: 1px solid var(--color-gray-200);
+}
+
+.accordion__item:last-child {
+    border-bottom: none;
+}
+
+.accordion__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: var(--spacing-lg);
+    background: none;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+    font-weight: 600;
+    color: var(--color-gray-900);
+    font-size: var(--font-size-base);
+}
+
+.accordion__header:hover {
+    background-color: var(--color-gray-100);
+}
+
+.accordion__header:focus {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+}
+
+.accordion__icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    transition: transform var(--transition-normal);
+    color: var(--color-gray-600);
+}
+
+.accordion__item--active .accordion__icon {
+    transform: rotate(180deg);
+    color: var(--color-primary);
+}
+
+.accordion__content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--transition-normal) ease;
+    padding: 0 var(--spacing-lg);
+}
+
+.accordion__item--active .accordion__content {
+    max-height: 1000px;
+    padding: 0 var(--spacing-lg) var(--spacing-lg);
+}
+
+.accordion__body {
+    color: var(--color-gray-700);
+    line-height: 1.6;
+}
+
+/* Variantes del acordeón */
+.accordion--bordered .accordion__item {
+    border: 1px solid var(--color-gray-300);
+    margin-bottom: var(--spacing-sm);
+    border-radius: var(--border-radius-md);
+}
+
+.accordion--bordered .accordion__item:last-child {
+    margin-bottom: 0;
+}
+
+.accordion--compact .accordion__header {
+    padding: var(--spacing-md);
+    font-size: var(--font-size-sm);
+}
+
+.accordion--compact .accordion__content {
+    padding: 0 var(--spacing-md);
+}
+
+.accordion--compact .accordion__item--active .accordion__content {
+    padding: 0 var(--spacing-md) var(--spacing-md);
+}

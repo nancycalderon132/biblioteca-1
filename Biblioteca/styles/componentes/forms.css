@@ -1,0 +1,168 @@
+.form-group {
+  margin-bottom: var(--spacing-lg);
+}
+
+.form-label {
+  display: block;
+  margin-bottom: var(--spacing-xs);
+  font-weight: 600;
+  color: var(--color-gray-700);
+}
+
+.form-label--required::after {
+  content: '*';
+  color: var(--color-danger);
+  margin-left: 2px;
+}
+
+.form-control {
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 2px solid var(--color-gray-300);
+  border-radius: var(--border-radius-md);
+  font-size: var(--font-size-base);
+  transition: all var(--transition-fast);
+  background-color: var(--color-white);
+}
+
+.form-control:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+  outline: none;
+}
+
+.form-control--success {
+  border-color: var(--color-success);
+}
+
+.form-control--error {
+  border-color: var(--color-danger);
+}
+
+.form-control--disabled,
+.form-control:disabled {
+  background-color: var(--color-gray-200);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Textarea específico */
+.form-control--textarea {
+  min-height: 100px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* Select personalizado */
+.select-wrapper {
+  position: relative;
+}
+
+.select-wrapper::after {
+  content: '▼';
+  position: absolute;
+  right: var(--spacing-md);
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--color-gray-600);
+}
+
+/* Checkbox y Radio personalizados */
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-sm);
+  cursor: pointer;
+}
+
+.form-check__input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.form-check__box {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-gray-400);
+  border-radius: var(--border-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.form-check__input:checked + .form-check__box {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.form-check__input:checked + .form-check__box::after {
+  content: '✓';
+  color: var(--color-white);
+  font-weight: bold;
+}
+
+.form-check__input:focus + .form-check__box {
+  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+}
+
+/* Radio button personalizado */
+.form-check--radio .form-check__box {
+  border-radius: 50%;
+}
+
+.form-check--radio .form-check__input:checked + .form-check__box::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background-color: var(--color-white);
+  border-radius: 50%;
+}
+
+/* Mensajes de validación */
+.form-message {
+  display: block;
+  margin-top: var(--spacing-xs);
+  font-size: var(--font-size-sm);
+}
+
+.form-message--success {
+  color: var(--color-success);
+}
+
+.form-message--error {
+  color: var(--color-danger);
+}
+
+/* Grupo de inputs */
+.input-group {
+  display: flex;
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.input-group__addon {
+  padding: var(--spacing-sm) var(--spacing-md);
+  background-color: var(--color-gray-200);
+  border: 2px solid var(--color-gray-300);
+  border-right: none;
+  color: var(--color-gray-700);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.input-group .form-control {
+  border-radius: 0;
+  border-left: none;
+}
+
+.input-group .form-control:focus {
+  position: relative;
+  z-index: 1;
+}
